@@ -1,0 +1,4 @@
+dpt_no:int:PK
+name:string:NOT_NULL
+phone:int:UNIQUE
+---

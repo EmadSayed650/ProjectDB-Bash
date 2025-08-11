@@ -1,0 +1,4 @@
+name:string:NOT_NULL
+phone:int:UNIQUE
+---
+30|baha|01025451558
