@@ -376,68 +376,7 @@ delete_from_table() {
 
     table_menu
 }
-#------------------[ Update Form Table ]-----------------------
-# update_table() {
-#     echo "✏️ Update From Table"
-#     read -p "📥 Enter table name: " table_name
 
-#     table_path="databases/$current_db/$table_name.table"
-#     if [[ ! -f "$table_path" ]]; then
-#         echo "❌ Table '$table_name' does not exist."
-#         table_menu; return
-#     fi
-
-#     # Read columns metadata
-#     IFS='|' read -r -a columns < "$table_path"
-
-#     echo "📋 Available columns:"
-#     for ((i=0; i<${#columns[@]}; i++)); do
-#         col_name=$(cut -d':' -f1 <<< "${columns[i]}")
-#         echo "$((i+1))) $col_name"
-#     done
-
-#     read -r -p "🔍 Enter column name to search in: " search_col
-#     read -r -p "🔍 Enter old value to search for: " old_value
-#     read -r -p "🆕 Enter new value to update to: " new_value
-
-#     col_index=-1
-#     for ((i=0; i<${#columns[@]}; i++)); do
-#         col_name=$(cut -d':' -f1 <<< "${columns[i]}")
-#         if [[ "$col_name" == "$search_col" ]]; then
-#             col_index=$i
-#             break
-#         fi
-#     done
-
-#     if [[ $col_index -eq -1 ]]; then
-#         echo "❌ Column '$search_col' not found."
-#         table_menu; return
-#     fi
-
-#     temp_file=$(mktemp)
-#     updated=0
-
-#     while IFS= read -r row; do
-#         IFS='|' read -r -a fields <<< "$row"
-#         if [[ "${fields[col_index]}" == "$old_value" ]]; then
-#             fields[col_index]="$new_value"
-#             updated=1
-#         fi
-#         echo "${fields[*]}" | tr ' ' '|' >> "$temp_file"
-#     done < <(tail -n +2 "$table_path")
-
-#     if [[ $updated -eq 1 ]]; then
-#         head -n 1 "$table_path" > "$table_path"
-#         cat "$temp_file" >> "$table_path"
-#         echo "✅ Value updated successfully."
-#     else
-#         echo "⚠️ No matching value found."
-#     fi
-
-#     rm "$temp_file"
-#     table_menu
-# }
-#--------------------------------------------------
 #------------------[ Update Table ]-----------------------
 update_table() {
     echo -e "${YELLOW}✏️ Update Table${NC}"
